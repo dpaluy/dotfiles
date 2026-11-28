@@ -13,6 +13,10 @@ cd ~/dotfiles
 ./install.sh
 ```
 
+To install [Terminal Browser](https://terminal-browser.sh/), select `terminal-browser`
+when the installer asks which optional CLI tools to install. It skips Terminal
+Browser if it is already installed.
+
 ## Features
 
 - **Oh My Zsh** with curated plugins (autosuggestions, syntax-highlighting)

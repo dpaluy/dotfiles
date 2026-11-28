@@ -7,11 +7,17 @@ header "CLI Tools"
 
 install_gh_dash=false
 install_bash_lsp=false
+install_terminal_browser=false
 
 # Detect which tools are already installed
 missing_tools=()
 gh extension list 2>/dev/null | grep -q "dlvhdr/gh-dash" && info "gh-dash already installed" || missing_tools+=("gh-dash")
 command -v bash-language-server &>/dev/null && info "bash-language-server already installed" || missing_tools+=("bash-language-server")
+if command -v terminal-browser &>/dev/null || [[ -x "${XDG_BIN_HOME:-$HOME/.local/bin}/terminal-browser" ]]; then
+    info "terminal-browser already installed"
+else
+    missing_tools+=("terminal-browser")
+fi
 
 if [[ ${#missing_tools[@]} -eq 0 ]]; then
     info "All CLI tools already installed"
@@ -24,6 +30,7 @@ elif has_gum; then
 
     [[ "$cli_choices" == *"gh-dash"* ]] && install_gh_dash=true
     [[ "$cli_choices" == *"bash-language-server"* ]] && install_bash_lsp=true
+    [[ "$cli_choices" == *"terminal-browser"* ]] && install_terminal_browser=true
 
     if [[ -z "$cli_choices" ]]; then
         info "Skipping CLI tools"
@@ -44,6 +51,7 @@ else
                 for tool in "${missing_tools[@]}"; do
                     [[ "$tool" == "gh-dash" ]] && install_gh_dash=true
                     [[ "$tool" == "bash-language-server" ]] && install_bash_lsp=true
+                    [[ "$tool" == "terminal-browser" ]] && install_terminal_browser=true
                 done
                 ;;
             [Nn]) ;;
@@ -52,6 +60,7 @@ else
                 if [[ -n "$selected" ]]; then
                     [[ "$selected" == "gh-dash" ]] && install_gh_dash=true
                     [[ "$selected" == "bash-language-server" ]] && install_bash_lsp=true
+                    [[ "$selected" == "terminal-browser" ]] && install_terminal_browser=true
                 else
                     warn "Unknown option: $choice"
                 fi
@@ -78,5 +87,14 @@ if $install_bash_lsp; then
         info "bash-language-server installed"
     else
         warn "npm not found. Install Node.js (e.g., via mise) to use bash-language-server."
+    fi
+fi
+
+if $install_terminal_browser; then
+    info "Installing terminal-browser..."
+    if curl -fsSL https://terminal-browser.sh/install | bash; then
+        info "terminal-browser installed"
+    else
+        warn "terminal-browser installation failed. Rerun ./install.sh to retry."
     fi
 fi
