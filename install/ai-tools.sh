@@ -7,7 +7,6 @@ header "AI Coding Assistants"
 
 install_claude=false
 install_codex=false
-install_gemini=false
 install_opencode=false
 install_omp=false
 install_pi=false
@@ -22,7 +21,6 @@ install_ocr=false
 missing_tools=()
 command -v claude &>/dev/null && info "Claude Code already installed" || missing_tools+=("Claude Code")
 command -v codex &>/dev/null && info "OpenAI Codex CLI already installed" || missing_tools+=("OpenAI Codex CLI")
-command -v gemini &>/dev/null && info "Gemini CLI already installed" || missing_tools+=("Gemini CLI")
 command -v opencode &>/dev/null && info "OpenCode already installed" || missing_tools+=("OpenCode")
 command -v omp &>/dev/null && info "OMP already installed" || missing_tools+=("OMP (Oh My Pi)")
 if [[ -f "$HOME/.local/bin/pi" ]] && grep -q '^package="@earendil-works/pi-coding-agent"$' "$HOME/.local/bin/pi"; then
@@ -48,7 +46,6 @@ elif has_gum; then
 
     [[ "$ai_choices" == *"Claude Code"* ]] && install_claude=true
     [[ "$ai_choices" == *"Codex CLI"* ]] && install_codex=true
-    [[ "$ai_choices" == *"Gemini CLI"* ]] && install_gemini=true
     [[ "$ai_choices" == *"OpenCode"* ]] && install_opencode=true
     [[ "$ai_choices" == *"OMP (Oh My Pi)"* ]] && install_omp=true
     [[ "$ai_choices" == *"pi"* ]] && install_pi=true
@@ -78,7 +75,6 @@ else
                 for tool in "${missing_tools[@]}"; do
                     [[ "$tool" == "Claude Code" ]] && install_claude=true
                     [[ "$tool" == *"Codex"* ]] && install_codex=true
-                    [[ "$tool" == *"Gemini"* ]] && install_gemini=true
                     [[ "$tool" == "OpenCode" ]] && install_opencode=true
                     [[ "$tool" == "OMP (Oh My Pi)" ]] && install_omp=true
                     [[ "$tool" == *"pi"* ]] && install_pi=true
@@ -96,7 +92,6 @@ else
                     selected="${missing_tools[$((choice - 1))]:-}"
                     [[ "$selected" == "Claude Code" ]] && install_claude=true
                     [[ "$selected" == *"Codex"* ]] && install_codex=true
-                    [[ "$selected" == *"Gemini"* ]] && install_gemini=true
                     [[ "$selected" == "OpenCode" ]] && install_opencode=true
                     [[ "$selected" == "OMP (Oh My Pi)" ]] && install_omp=true
                     [[ "$selected" == *"pi"* ]] && install_pi=true
@@ -123,15 +118,6 @@ if $install_codex; then
     if ensure_node; then
         info "Installing Codex..."
         npm install -g @openai/codex || warn "Codex installation failed. Try manually: npm install -g @openai/codex"
-    else
-        warn "npm not found and mise unavailable. Install Node.js manually."
-    fi
-fi
-
-if $install_gemini; then
-    if ensure_node; then
-        info "Installing Gemini CLI..."
-        npm install -g @google/gemini-cli
     else
         warn "npm not found and mise unavailable. Install Node.js manually."
     fi
@@ -214,6 +200,13 @@ if $install_ocr; then
     fi
 fi
 
+if command -v agy &>/dev/null; then
+    info "Antigravity CLI already installed"
+elif ask_yes_no "Install Google Antigravity CLI (agy)?" n; then
+    info "Installing Antigravity CLI..."
+    run_remote_script bash https://antigravity.google/cli/install.sh || warn "Antigravity CLI installation failed. See https://antigravity.google/docs/cli/install"
+fi
+
 # Agent Browser — headless browser automation for AI agents (Rust native binary)
 if command -v agent-browser &>/dev/null; then
     info "agent-browser already installed"
@@ -290,7 +283,7 @@ source "$DOTFILES_DIR/install/omp.sh"
 source "$DOTFILES_DIR/install/pi.sh"
 
 # Offer CodexBar on macOS if any AI tools were installed
-if [[ "$OSTYPE" == "darwin"* ]] && ($install_claude || $install_codex || $install_gemini || $install_opencode || $install_omp || $install_pi || $install_qmd || $install_google_cli || $install_droid || $install_kimi); then
+if [[ "$OSTYPE" == "darwin"* ]] && ($install_claude || $install_codex || $install_opencode || $install_omp || $install_pi || $install_qmd || $install_google_cli || $install_droid || $install_kimi); then
     if brew list --cask steipete/tap/codexbar &>/dev/null; then
         info "CodexBar already installed"
     elif ask_yes_no "Install CodexBar (menu bar usage monitor for AI tools)?"; then

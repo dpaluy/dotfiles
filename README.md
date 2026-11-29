@@ -170,7 +170,7 @@ Optional AI coding assistants (prompted during install):
 |------|-------------|
 | [Claude Code](https://claude.ai/code) | Anthropic coding CLI |
 | [OpenAI Codex CLI](https://github.com/openai/codex) | OpenAI coding CLI |
-| [Gemini CLI](https://github.com/google-gemini/gemini-cli) | Google coding CLI |
+| [Antigravity CLI](https://antigravity.google/docs/cli/install) | Google coding CLI (`agy`), skipped unless you opt in |
 | [OpenCode](https://opencode.ai/) | Open-source coding CLI |
 | [OMP (Oh My Pi)](https://omp.sh/) | Coding agent with the IDE wired in |
 | [Kimi Code](https://www.kimi.com/code) | Kimi K2.5 coding CLI |
