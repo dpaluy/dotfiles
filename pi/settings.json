@@ -21,7 +21,6 @@
   "followUpMode": "all",
   "collapseChangelog": true,
   "packages": [
-    "https://github.com/davebcn87/pi-autoresearch",
     "npm:pi-side-chat",
     "npm:pi-web-access",
     "npm:@ff-labs/pi-fff",
