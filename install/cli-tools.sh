@@ -98,3 +98,16 @@ if $install_terminal_browser; then
         warn "terminal-browser installation failed. Rerun ./install.sh to retry."
     fi
 fi
+
+if command -v lightpanda &>/dev/null; then
+    info "lightpanda already installed"
+elif ask_yes_no "Install Lightpanda (headless browser)?" n; then
+    info "Installing lightpanda..."
+    if run_remote_script bash https://pkg.lightpanda.io/install.sh 1.0.6; then
+        info "lightpanda installed"
+    else
+        warn "Lightpanda installation failed. See https://lightpanda.io/docs/open-source/installation"
+    fi
+else
+    info "Skipping Lightpanda"
+fi

@@ -17,6 +17,9 @@ To install [Terminal Browser](https://terminal-browser.sh/), select `terminal-br
 when the installer asks which optional CLI tools to install. It skips Terminal
 Browser if it is already installed.
 
+The installer also offers [Lightpanda](https://lightpanda.io/), a headless
+browser. It defaults to **No** and skips the prompt if `lightpanda` is already installed.
+
 ## Features
 
 - **Oh My Zsh** with curated plugins (autosuggestions, syntax-highlighting)

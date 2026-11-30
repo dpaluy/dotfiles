@@ -36,6 +36,7 @@
     "git:github.com/dpaluy/pi-auto-handoff",
     "npm:pi-durable-subagents",
     "npm:pi-intercom",
-    "git:github.com/johnlindquist/pi-emphasis"
+    "git:github.com/johnlindquist/pi-emphasis",
+    "npm:pi-autoresearch"
   ]
 }
