@@ -242,18 +242,6 @@ elif ask_yes_no "Install Headroom (AI context optimization proxy — saves 60-90
     fi
 fi
 
-# Configure Headroom durable hooks for Claude Code.
-# Do not initialize Codex: Headroom's model-list response is incompatible with
-# Codex Desktop and prevents its model catalog from loading.
-if command -v headroom &>/dev/null; then
-    export HEADROOM_TELEMETRY=off
-    headroom_port="${HEADROOM_PORT:-6787}"
-    if command -v claude &>/dev/null; then
-        info "Setting up Headroom hooks for Claude Code on port $headroom_port..."
-        HEADROOM_TELEMETRY=off headroom init -g --port "$headroom_port" claude || warn "headroom init for Claude Code failed"
-    fi
-fi
-
 # MLX — Apple Silicon ML framework (macOS only)
 if [[ "$OSTYPE" == "darwin"* ]]; then
     if uv pip show mlx --system --break-system-packages &>/dev/null 2>&1; then
