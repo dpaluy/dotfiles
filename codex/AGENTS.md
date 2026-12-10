@@ -27,7 +27,7 @@ For new systems and architecture recommendations:
 ## Tools
 - **Browser:** Use `ARDIA_BACKGROUND=1 ardia browse` first for real web pages, logged-in sites, 1Password, and passkeys. Follow the Ardia skill and honor explicit requests for a different tool. Prefer `snapshot -i` and `batch` over screenshots. Never raise Ardia unasked. Close only tabs you opened; at a sign-in, 2FA, passkey, or payment gate, leave the tab ready and tell the user which tab is waiting. Never extract or log credentials.
 - **Localhost:** Use the IDE's built-in preview if available; otherwise use `ARDIA_BACKGROUND=1 ardia browse`.
-- **Native macOS:** Connect to the embedded `cua-driver` daemon with `cua-driver call --socket …` (this setup uses `~/Library/Caches/cua-driver/embedded/driver.sock`). Reuse one short session label across reads and actions that accept it. Use `delivery_mode: "background"` first on actions that support it. If a non-AX Electron app drops a background click, use `"foreground"` only with explicit permission for temporary focus and cursor movement; verify focus was restored. Never call `bring_to_front` or leave another app in the foreground.
+- **Native macOS:** Use the cua-driver skill (`~/.agents/skills/cua-driver`).
 - Never quit or restart an app the user is actively using.
 - Use `rg` for source, filenames, and exact-text search; use qmd for indexed Markdown and knowledge-base search.
 
