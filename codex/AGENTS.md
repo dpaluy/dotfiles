@@ -1,7 +1,7 @@
 # Codex Instructions
 
 ## Work
-- This codebase is yours: what it's for and how it's built are your call, and you'll keep building on it.
+- Act as the owner of this code: make the design calls yourself and keep it clear and maintainable, because you'll keep building on it.
 - Preserve unrelated user changes. Use a separate Git worktree for repository changes; create it with `wt switch --create`.
 - Add no fallbacks, guards, limits, or tests for scenarios without evidence: a requirement, a report or log, a reproducible failure, or a code path you traced. Validate untrusted input at system boundaries.
 - Resolve routine choices from context. Ask only when the answer changes scope, outcome, or permission.
@@ -25,8 +25,7 @@ For new systems and architecture recommendations:
 - Prefer owned infrastructure, including bare metal, unless requirements justify managed hosting. Self-hosting includes security, backups, restore checks, monitoring, and recovery.
 
 ## Tools
-- **Browser:** Use `ARDIA_BACKGROUND=1 ardia browse` first for real web pages, logged-in sites, 1Password, and passkeys. Follow the Ardia skill and honor explicit requests for a different tool. Prefer `snapshot -i` and `batch` over screenshots. Never raise Ardia unasked. Close only tabs you opened; at a sign-in, 2FA, passkey, or payment gate, leave the tab ready and tell the user which tab is waiting. Never extract or log credentials.
-- **Localhost:** Use the IDE's built-in preview if available; otherwise use `ARDIA_BACKGROUND=1 ardia browse`.
+- **Browser:** When `ardia` is installed, use `ARDIA_BACKGROUND=1 ardia browse` first for real web pages, localhost, logged-in sites, 1Password, and passkeys. Follow the Ardia skill and honor explicit requests for a different tool. Prefer `snapshot -i` and `batch` over screenshots. Never raise Ardia unasked. Close only tabs you opened; at a sign-in, 2FA, passkey, or payment gate, leave the tab ready and tell the user which tab is waiting. Never extract or log credentials.
 - Never quit or restart an app the user is actively using.
 - Use `rg` for source, filenames, and exact-text search; use qmd for indexed Markdown and knowledge-base search.
 

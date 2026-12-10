@@ -15,7 +15,7 @@ description: Start and supervise an interactive Claude Code session in a new Rex
 ## Watch
 
 - Track completion through that session's transcript under `~/.claude/projects/`.
-- In Pi, watch each session with its own pi-durable-subagents command workflow: one workflow per task, never a combined `tasks` run, never an LLM agent. The command's exit wakes your session.
+- In Pi, watch each session with its own command call started from your main session with the `subagents` tool (`subagents({ command: [...] })`): one call per task, never a combined `tasks` run, never an LLM agent. Its exit wakes your session. The CLI `pi-durable-subagents run` does not send your session a completion notice.
 - When woken, act in the same turn: review the result, start the next step (CI, merge, next task), and keep the planned number of implementation sessions running.
 
 ## CI
