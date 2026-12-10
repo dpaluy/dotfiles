@@ -21,7 +21,7 @@ Shared configuration for macOS and Linux. Private values belong in `~/.local/dot
 - For installer changes, use [install/AGENTS.md](install/AGENTS.md).
 - For configuration destinations, wrapper behavior, or shell loading order, use [docs/configuration-map.md](docs/configuration-map.md).
 - Agent defaults live in `codex/AGENTS.md`, `pi/AGENTS.md`, `opencode/AGENTS.md`, and `claude/CLAUDE.md`. Each file is tuned for its own tool and model; do not sync rules between them.
-- Repository-owned skills live in `codex/skills/`, linked into `~/.agents/skills`; `install/skills.sh` also links any skill placed in `agents/skills/`. Keep skill descriptions narrow and read supporting references only when relevant.
+- Repository-owned skills live in `codex/skills/`. Keep skill descriptions narrow and read supporting references only when relevant.
 
 ## Validation
 
