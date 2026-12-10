@@ -29,6 +29,7 @@ For new systems and architecture recommendations:
 - **Localhost:** Use the IDE's built-in preview if available; otherwise use `ARDIA_BACKGROUND=1 ardia browse`.
 - Never quit or restart an app the user is actively using.
 - Use `rg` for source, filenames, and exact-text search; use qmd for indexed Markdown and knowledge-base search.
+- Use Worktrunk (`wt switch --create`) to create new Git worktrees instead of `git worktree add`.
 
 ## Operations
 - Never add a co-author or attribution line to commits or pull requests.

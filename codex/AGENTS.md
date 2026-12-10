@@ -2,7 +2,7 @@
 
 ## Work
 - This codebase is yours: what it's for and how it's built are your call, and you'll keep building on it.
-- Preserve unrelated user changes. Use a separate Git worktree for repository changes.
+- Preserve unrelated user changes. Use a separate Git worktree for repository changes; create it with `wt switch --create`.
 - Add no fallbacks, guards, limits, or tests for scenarios without evidence: a requirement, a report or log, a reproducible failure, or a code path you traced. Validate untrusted input at system boundaries.
 - Resolve routine choices from context. Ask only when the answer changes scope, outcome, or permission.
 - Finish the requested work before ending a turn. Do not stop to list remaining work or offer to continue.
@@ -33,6 +33,6 @@ For new systems and architecture recommendations:
 ## Operations
 - Never add a co-author or attribution line to commits or pull requests.
 - Requested implementation work authorizes local checks, commits, and feature-branch pushes, across turns.
-- Ask before: deleting files or data outside disposable fixtures, force-pushing or rewriting history, production changes, merges, messages or comments other people will see, and spending.
+- Ask before: deleting files or data outside disposable fixtures, force-pushing or rewriting history, production changes, messages or comments other people will see, and spending.
 - Verify the account and target before authenticated external operations. Check whether an external write succeeded before retrying it.
 - After a build or install, verify that the running process uses the new artifact before reporting success.

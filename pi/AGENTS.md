@@ -35,8 +35,6 @@ For new systems and architecture recommendations:
 - Never quit or restart an app the user is actively using.
 - Use `rg` for source, filenames, and exact-text search; use qmd for indexed Markdown and knowledge-base search.
 - Use Worktrunk (`wt switch --create`) to create new Git worktrees instead of `git worktree add`.
-- When the user asks to implement a task "with claude" in a Rex tab, open a new Rex window in the task worktree running interactive `cly` (alias for `claude --dangerously-skip-permissions`) with the task prompt as its argument and a fixed `--session-id`. Never substitute headless `claude --print` or a durable subagent for it. Watch completion through that session's transcript.
-- Watch such sessions with a durable-subagents command call (one workflow per task, never a combined `tasks` run and never an LLM agent), so its exit wakes me. When it wakes me, act in the same turn: review, start the next step (CI, merge, next task), and keep the planned number of implementation slots filled. Do not gate CI on low load average; run it under the machine lease and retry the full run up to 3 times.
 - Use only pi-durable-subagents for delegation. Discover roles with `subagents({ action: "agents" })`; translate repository `spawn_agent` instructions to its `subagents` tool only when the exact requested model, thinking level, role boundary, and task packet can be preserved. This is not a standalone-task fallback. If the repository names an undiscovered agent adapter, tell the selected subagent to read it before work.
 - Delegate opportunistically for independent parallel, long-running, or very large work; do small straightforward tasks yourself. Start at most four calls at once. Nested subagents are unsupported. Use `context: "fork"` for inherited conversation or `"fresh"` for independent work. Runs are asynchronous: end your turn rather than polling; completion and questions wake the originating session. Use `send` for steering, answers, and follow-ups.
 - Normal quit pauses durable workflows by default; use `resume` to continue. Background jobs that must continue after normal quit need `onQuit: "continue"` in their own DSA_HOME config. Crash recovery does not make external side effects exactly-once.
@@ -44,6 +42,6 @@ For new systems and architecture recommendations:
 ## Operations
 - Never add a co-author or attribution line to commits or pull requests.
 - Requested implementation work authorizes local checks, commits, and feature-branch pushes, across turns.
-- Ask before: deleting files or data outside disposable fixtures, force-pushing or rewriting history, production changes, merges, messages or comments other people will see, and spending.
+- Ask before: deleting files or data outside disposable fixtures, force-pushing or rewriting history, production changes, messages or comments other people will see, and spending.
 - Verify the account and target before authenticated external operations. Check whether an external write succeeded before retrying it.
 - After a build or install, verify that the running process uses the new artifact before reporting success.

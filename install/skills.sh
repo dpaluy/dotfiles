@@ -31,25 +31,31 @@ fi
 # The Agent Skills standard (agentskills.io) uses ~/.agents/
 # Always set up skills if the directory exists — tools may already be installed
 
-if [[ -d "$DOTFILES_DIR/agents/skills" ]]; then
+# agents/skills-macos/ holds skills for macOS-only tools such as Rex.
+skill_sources=()
+[[ -d "$DOTFILES_DIR/agents/skills" ]] && skill_sources+=("$DOTFILES_DIR/agents/skills")
+[[ "$(detect_os)" == "macos" && -d "$DOTFILES_DIR/agents/skills-macos" ]] && skill_sources+=("$DOTFILES_DIR/agents/skills-macos")
+
+link_dotfiles_skills() {
+    local dest="$1" source skill_dir
+    mkdir -p "$dest"
+    for source in "${skill_sources[@]}"; do
+        for skill_dir in "$source"/*/; do
+            [[ -d "$skill_dir" ]] || continue
+            create_symlink "$skill_dir" "$dest/$(basename "$skill_dir")"
+        done
+    done
+}
+
+if (( ${#skill_sources[@]} )); then
     # ~/.agents/skills: shared Agent Skills standard (agentskills.io)
     if ask_yes_no "Symlink dotfiles skills into ~/.agents/skills?"; then
-        mkdir -p "$HOME/.agents/skills"
-        for skill_dir in "$DOTFILES_DIR/agents/skills"/*/; do
-            [[ -d "$skill_dir" ]] || continue
-            skill_name="$(basename "$skill_dir")"
-            create_symlink "$skill_dir" "$HOME/.agents/skills/$skill_name"
-        done
+        link_dotfiles_skills "$HOME/.agents/skills"
     fi
 
     # ~/.claude/skills: Claude Code skills
     if ($install_claude || command -v claude &> /dev/null) && ask_yes_no "Symlink dotfiles skills into ~/.claude/skills?"; then
-        mkdir -p "$HOME/.claude/skills"
-        for skill_dir in "$DOTFILES_DIR/agents/skills"/*/; do
-            [[ -d "$skill_dir" ]] || continue
-            skill_name="$(basename "$skill_dir")"
-            create_symlink "$skill_dir" "$HOME/.claude/skills/$skill_name"
-        done
+        link_dotfiles_skills "$HOME/.claude/skills"
     fi
 fi
 
