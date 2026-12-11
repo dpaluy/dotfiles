@@ -38,5 +38,6 @@
     "npm:pi-intercom",
     "git:github.com/johnlindquist/pi-emphasis",
     "npm:pi-autoresearch"
-  ]
+  ],
+  "radiusIntroShown": true
 }
