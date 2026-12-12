@@ -2,8 +2,7 @@
   "onQuit": "pause",
   "pools": {
     "architect": [
-      "openai/gpt-6.2-astra:medium",
-      "kimi-coding/k3.1-pro:medium"
+      "openai/gpt-6.3-astra:medium"
     ],
     "coder": [
       "openai/gpt-6.2-sol:medium",

@@ -4,7 +4,8 @@ Shared configuration for macOS and Linux. Private values belong in `~/.local/dot
 
 ## Scope
 
-"Add X" means update the declarative configuration or install list so `install.sh` can reproduce it. Run installation only when requested.
+- "Add X" means update the declarative configuration or install list so `install.sh` can reproduce it. Run installation only when requested.
+- When editing agent instructions, preserve model defaults, profiles, and worker assignments unless the user requests changes to them.
 
 ## Configuration contracts
 
@@ -20,9 +21,11 @@ Shared configuration for macOS and Linux. Private values belong in `~/.local/dot
 
 - For installer changes, use [install/AGENTS.md](install/AGENTS.md).
 - For configuration destinations, wrapper behavior, or shell loading order, use [docs/configuration-map.md](docs/configuration-map.md).
-- Agent defaults live in `codex/AGENTS.md`, `pi/AGENTS.md`, `opencode/AGENTS.md`, and `claude/CLAUDE.md`. Each file is tuned for its own tool and model; do not sync rules between them.
+- Keep dotfiles rules here. [Codex](codex/AGENTS.md), [Pi](pi/AGENTS.md), [OpenCode](opencode/AGENTS.md), and [Claude](claude/CLAUDE.md) each have instructions tuned to their model. Do not sync rules across agents.
 - Repository-owned skills live in `agents/skills/`, `agents/skills-macos/` (linked only on macOS), and `codex/skills/`. Keep skill descriptions narrow and read supporting references only when relevant.
 
 ## Validation
 
-Run `bash bin/check` for shell or installer changes. Documentation-only changes need link and structure checks; do not run `install.sh` or `brew bundle` as validation.
+- Run `bash bin/check` for shell or installer changes.
+- Check links and document structure for documentation changes.
+- Never run `install.sh` or `brew bundle` as validation.
