@@ -17,7 +17,7 @@ install/
 ├── ai-tools.sh     ← AI tool selection + installation orchestrator
 ├── omp.sh          ← OMP plugin installation
 ├── pi.sh           ← pi extensions (packages from pi/settings.json) + durable-subagents config
-├── mcp.sh          ← MCP server registration (fsearch, qmd, Perplexity)
+├── mcp.sh          ← MCP server registration (fsearch, qmd, Perplexity for OpenCode)
 ├── fsearch.sh      ← macOS fsearch release installation + MCP registration
 ├── skills.sh       ← Agent skills setup (dotfiles + external repos)
 ├── symlinks.sh     ← Config links/wrappers (zsh, git, ghostty, etc.)

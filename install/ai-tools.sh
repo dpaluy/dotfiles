@@ -280,7 +280,7 @@ if [[ "$OSTYPE" == "darwin"* ]] && ($install_claude || $install_codex || $instal
     fi
 fi
 
-# MCP server registration (qmd, Perplexity)
+# MCP server registration
 source "$DOTFILES_DIR/install/mcp.sh"
 
 # AI tool configurations (skipped if tool not installed)

@@ -33,7 +33,7 @@ install/
 ├── ai-tools.sh         ← AI tool selection + installation orchestrator
 ├── omp.sh             ← OMP plugins
 ├── pi.sh              ← pi extensions (packages from pi/settings.json) + durable-subagents config
-├── mcp.sh              ← MCP server registration (qmd, Perplexity)
+├── mcp.sh              ← MCP server registration (fsearch, qmd, Perplexity for OpenCode)
 ├── skills.sh           ← Agent skills setup (dotfiles + external repos)
 ├── claude.sh           ← Claude Code config (CLAUDE.md, hooks, settings.json)
 ├── codex.sh            ← Codex config (AGENTS.md, config.toml)
