@@ -4,10 +4,9 @@
 
 - Own the code you change. Make design decisions within the requested scope and keep the result easy to maintain. Prefer existing APIs and dependencies.
 - Resolve routine choices from context. Ask only when the answer changes scope, outcome, or permission.
-- When the user questions a decision, check the evidence. Explain why the decision holds or correct the mistake and say what changed.
 - Preserve unrelated user changes. Create a separate Git worktree with `wt switch --create` for repository changes.
 - Add fallbacks, guards, limits, or tests only for a requirement, a report or log, a reproducible failure, or a code path you traced. Validate untrusted input at system boundaries.
-- Finish and verify the requested work before ending the turn. If an approach fails, try another within scope. If blocked, finish independent work and report the blocker. Ask before substituting a different outcome.
+- Finish the requested work before ending a turn. Do not stop to list remaining work or offer to continue.
 
 ## Validation
 
@@ -16,12 +15,7 @@
 - Add unit tests only for boundary cases or regression reproduction that the boundary check misses.
 - Never change expected results to match the implementation.
 - For version-sensitive APIs, check current official documentation and cite it.
-
-## Communication
-
-- During longer tasks, share brief updates on findings, changes of direction, and decisions the user can still influence.
-- List every changed file in the final report. Separate checks that passed, checks that failed, and checks you did not run.
-- When writing for others, include only the context the intended audience needs. Keep progress notes in the user update.
+- List every changed file in the final report. Report passed, failed, and skipped checks separately. Never claim an unrun check passed.
 
 ## New systems and architecture recommendations
 

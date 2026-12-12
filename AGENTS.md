@@ -5,7 +5,7 @@ Shared configuration for macOS and Linux. Private values belong in `~/.local/dot
 ## Scope
 
 - "Add X" means update the declarative configuration or install list so `install.sh` can reproduce it. Run installation only when requested.
-- When adapting Codex to a new model, keep dotfiles-specific guidance here and reusable instructions in [codex/AGENTS.md](codex/AGENTS.md). Change model defaults, profiles, or worker assignments only when requested.
+- When editing agent instructions, preserve model defaults, profiles, and worker assignments unless the user requests changes to them.
 
 ## Configuration contracts
 
@@ -21,7 +21,7 @@ Shared configuration for macOS and Linux. Private values belong in `~/.local/dot
 
 - For installer changes, use [install/AGENTS.md](install/AGENTS.md).
 - For configuration destinations, wrapper behavior, or shell loading order, use [docs/configuration-map.md](docs/configuration-map.md).
-- Pi, OpenCode, and Claude instructions live in `pi/AGENTS.md`, `opencode/AGENTS.md`, and `claude/CLAUDE.md`. Keep each agent's rules specific to its tool and model. Do not sync rules across agents.
+- Keep dotfiles rules here. [Codex](codex/AGENTS.md), [Pi](pi/AGENTS.md), [OpenCode](opencode/AGENTS.md), and [Claude](claude/CLAUDE.md) each have instructions tuned to their model. Do not sync rules across agents.
 - Repository-owned skills live in `agents/skills/`, `agents/skills-macos/` (linked only on macOS), and `codex/skills/`. Keep skill descriptions narrow and read supporting references only when relevant.
 
 ## Validation
