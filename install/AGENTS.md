@@ -2,14 +2,6 @@
 
 Modular installation scripts for cross-platform dotfiles setup.
 
-## Actionable Responses
-
-- When a response contains multiple actions, present them as a numbered list in execution order.
-- Put one concrete action per step. Start each step with a verb.
-- List prerequisites before dependent actions.
-- If an action is blocked, state what is missing instead of guessing.
-- When asked for a plan or instructions only, do not execute the actions.
-
 ## Structure
 
 ```
