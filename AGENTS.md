@@ -29,7 +29,7 @@ Shared configuration for macOS and Linux. Private values belong in `~/.local/dot
 
 - For installer changes, use [install/AGENTS.md](install/AGENTS.md).
 - For configuration destinations, wrapper behavior, or shell loading order, use [docs/configuration-map.md](docs/configuration-map.md).
-- Keep dotfiles rules here. [Codex](codex/AGENTS.md), [Pi](pi/AGENTS.md), [OpenCode](opencode/AGENTS.md), and [Claude](claude/CLAUDE.md) each have instructions tuned to their model. Do not sync rules across agents.
+- Keep dotfiles rules here. [Codex](codex/AGENTS.md), [Pi](pi/AGENTS.md), [OpenCode](opencode/AGENTS.md), and [Claude](claude/CLAUDE.md) each have their own instruction file. Edit each file directly; do not replace them with one shared file linked to every agent.
 - Repository-owned skills live in `agents/skills/`, `agents/skills-macos/` (linked only on macOS), and `codex/skills/`. Keep skill descriptions narrow and read supporting references only when relevant.
 
 ## Validation
