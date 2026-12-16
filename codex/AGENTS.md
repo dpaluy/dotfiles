@@ -8,6 +8,14 @@
 - Add fallbacks, guards, limits, or tests only for a requirement, a report or log, a reproducible failure, or a code path you traced. Validate untrusted input at system boundaries.
 - Finish the requested work before ending a turn. Do not stop to list remaining work or offer to continue.
 
+## Actionable Responses
+
+- When a response contains multiple actions, present them as a numbered list in execution order.
+- Put one concrete action per step. Start each step with a verb.
+- List prerequisites before dependent actions.
+- If an action is blocked, state what is missing instead of guessing.
+- When asked for a plan or instructions only, do not execute the actions.
+
 ## Validation
 
 - Verify behavior through the smallest real public boundary that proves the outcome.

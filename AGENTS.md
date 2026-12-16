@@ -7,6 +7,14 @@ Shared configuration for macOS and Linux. Private values belong in `~/.local/dot
 - "Add X" means update the declarative configuration or install list so `install.sh` can reproduce it. Run installation only when requested.
 - When editing agent instructions, preserve model defaults, profiles, and worker assignments unless the user requests changes to them.
 
+## Actionable Responses
+
+- When a response contains multiple actions, present them as a numbered list in execution order.
+- Put one concrete action per step. Start each step with a verb.
+- List prerequisites before dependent actions.
+- If an action is blocked, state what is missing instead of guessing.
+- When asked for a plan or instructions only, do not execute the actions.
+
 ## Configuration contracts
 
 - Preserve machine-owned wrappers in `~/.zshrc`, `~/.zshenv`, `~/.zprofile`, and `~/.config/git/config`. They source or include shared files.

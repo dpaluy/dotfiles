@@ -9,6 +9,14 @@
 - List every changed file in the final report.
 - Prefer existing APIs and dependencies over new code or packages.
 
+## Actionable Responses
+
+- When a response contains multiple actions, present them as a numbered list in execution order.
+- Put one concrete action per step. Start each step with a verb.
+- List prerequisites before dependent actions.
+- If an action is blocked, state what is missing instead of guessing.
+- When asked for a plan or instructions only, do not execute the actions.
+
 ## Validation
 - Verify behavior through the smallest real public boundary that proves the outcome.
 - Do not mock components whose interaction is under test. When substituting an external system, report what remains unverified.
