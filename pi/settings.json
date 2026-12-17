@@ -1,6 +1,17 @@
 {
   "compaction": {
-    "enabled": true
+    "enabled": true,
+    "modelOverrides": {
+      "openai/gpt-6.2-sol": {
+        "reserveTokens": 149600
+      },
+      "openai/gpt-6.3-astra": {
+        "reserveTokens": 149600
+      },
+      "openai/gpt-6.1-terra": {
+        "reserveTokens": 149600
+      }
+    }
   },
   "defaultProvider": "openai",
   "defaultModel": "gpt-6.2-sol",

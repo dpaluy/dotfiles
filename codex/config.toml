@@ -1,6 +1,8 @@
 web_search = "live"
 suppress_unstable_features_warning = true
 model = "gpt-6.1-sol"
+# 45% of Sol's default Codex window: 500,000 × 0.45 = 225,000.
+model_auto_compact_token_limit = 225000
 model_reasoning_effort = "medium"
 model_verbosity = "low"
 service_tier = "default"

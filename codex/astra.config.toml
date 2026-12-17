@@ -2,4 +2,6 @@
 # The default model is gpt-6.1-sol; escalate here when a failed run costs more
 # than the price difference.
 model = "gpt-6-astra"
+# 45% of Astra's default Codex window: 272,000 × 0.45 = 122,400.
+model_auto_compact_token_limit = 122400
 model_reasoning_effort = "medium"
