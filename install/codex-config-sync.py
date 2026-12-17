@@ -19,6 +19,7 @@ from typing import Dict, List, Optional, Tuple
 
 MANAGED: List[Tuple[Optional[str], str]] = [
     (None, "model"),
+    (None, "model_auto_compact_token_limit"),
     (None, "model_reasoning_effort"),
     (None, "sandbox_mode"),
     (None, "approval_policy"),
