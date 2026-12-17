@@ -15,6 +15,7 @@ install/
 ├── multiplexer.sh  ← Optional Herdr multiplexer + herdr-ohmyzsh plugin
 ├── rex.sh             ← Optional Rex configuration symlink
 ├── ai-tools.sh     ← AI tool selection + installation orchestrator
+├── antigravity.sh  ← Antigravity CLI installation + tool permission default
 ├── omp.sh          ← OMP plugin installation
 ├── pi.sh           ← pi extensions (packages from pi/settings.json) + durable-subagents config
 ├── mcp.sh          ← MCP server registration (fsearch, qmd, Perplexity for OpenCode)
@@ -33,7 +34,7 @@ install/
 
 1. `install.sh` sources `lib.sh` first (utilities available to all modules)
 2. OS detection routes to `macos.sh` or `linux.sh`
-3. Remaining modules source in order: common → cli-tools → multiplexer → ai-tools (→ omp → pi → mcp → claude → codex → opencode → skills) → symlinks → local-config
+3. Remaining modules source in order: common → cli-tools → multiplexer → ai-tools (→ antigravity → omp → pi → mcp → claude → codex → opencode → skills) → symlinks → local-config
 4. Each module executes on source (not function-based)
 
 ## Adding New Modules

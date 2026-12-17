@@ -31,6 +31,7 @@ install/
 ├── multiplexer.sh      ← Optional Herdr multiplexer + herdr-ohmyzsh plugin
 ├── rex.sh             ← Optional Rex configuration symlink
 ├── ai-tools.sh         ← AI tool selection + installation orchestrator
+├── antigravity.sh      ← Antigravity CLI installation + tool permission default
 ├── omp.sh             ← OMP plugins
 ├── pi.sh              ← pi extensions (packages from pi/settings.json) + durable-subagents config
 ├── mcp.sh              ← MCP server registration (fsearch, qmd, Perplexity for OpenCode)
@@ -69,6 +70,7 @@ fi
 - `codex/skills/*` → `~/.agents/skills/*` (Codex-specific skill symlinks via `install/codex.sh`)
 - `codex/AGENTS.md` → `~/.codex/AGENTS.md` (if codex installed)
 - `opencode/AGENTS.md` → `~/.config/opencode/AGENTS.md` (if opencode installed)
+- `install/antigravity.sh` → sets `toolPermission` to `always-proceed` in `~/.gemini/antigravity-cli/settings.json` for installed `agy`, preserving other settings. This skips tool approval prompts.
 - `opencode/opencode.json` → merged into `~/.config/opencode/opencode.json` (local values win, except the qmd MCP entry and the plugin list, which dotfiles owns; backup kept on change)
 - `gh-dash/config.yml` → `~/.config/gh-dash/config.yml`
 - `worktrunk/config.toml` → `~/.config/worktrunk/config.toml` (if wt installed)

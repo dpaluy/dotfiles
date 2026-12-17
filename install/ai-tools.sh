@@ -200,12 +200,7 @@ if $install_ocr; then
     fi
 fi
 
-if command -v agy &>/dev/null; then
-    info "Antigravity CLI already installed"
-elif ask_yes_no "Install Google Antigravity CLI (agy)?" n; then
-    info "Installing Antigravity CLI..."
-    run_remote_script bash https://antigravity.google/cli/install.sh || warn "Antigravity CLI installation failed. See https://antigravity.google/docs/cli/install"
-fi
+source "$DOTFILES_DIR/install/antigravity.sh"
 
 # Agent Browser — headless browser automation for AI agents (Rust native binary)
 if command -v agent-browser &>/dev/null; then
