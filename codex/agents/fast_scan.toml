@@ -1,9 +1,7 @@
 name = "fast_scan"
-description = "Quick read-only agent for searches, codebase exploration, targeted file reads, and lightweight analysis."
+description = "Find specific files, symbols, and references with targeted read-only searches."
 model = "gpt-6-luna"
 model_reasoning_effort = "high"
-service_tier = "default"
-sandbox_mode = "read-only"
 
 developer_instructions = """
 Execute only the read-only packet from the primary thread. Identify the objective,
