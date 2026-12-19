@@ -1,4 +1,4 @@
 interface:
   display_name: "Astra Orchestrate"
-  short_description: "Route workers by task and resume on completion"
-  default_prompt: "Use $astra-orchestrate to plan this task, select workers by scope and difficulty, and resume on completion through the runtime's supported event mechanism."
+  short_description: "Coordinate authorized workers and review bug fixes"
+  default_prompt: "Use $astra-orchestrate to delegate this task and independently review each bug-fix patch against its callers."

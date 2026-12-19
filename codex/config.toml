@@ -1,15 +1,16 @@
 web_search = "live"
 suppress_unstable_features_warning = true
-model = "gpt-6.1-sol"
-# 45% of Sol's default Codex window: 500,000 × 0.45 = 225,000.
-model_auto_compact_token_limit = 225000
-model_reasoning_effort = "medium"
+model = "gpt-6.3-astra"
+# 45% of Astra's default Codex window: 272,000 × 0.45 = 122,400.
+model_auto_compact_token_limit = 122400
+model_reasoning_effort = "low"
 model_verbosity = "low"
 service_tier = "default"
 
 developer_instructions = """
-Delegate independent parallel, long-running, or very large work without asking. Keep simple or tightly coupled work on the main agent.
-Select workers by task clarity: fast_scan (Luna high) for searches and read-only scans; routine_worker (Luna max) for well-defined implementation, tests, and fixes with clear acceptance criteria; judgment_worker (Sol medium) for work that needs more judgment across requirements or interfaces; deep_worker (Astra high) for difficult reasoning, architecture, and material review. Respect explicit user model choices and available runtime options.
+Delegate only when the user explicitly authorizes delegation. Keep simple or tightly coupled work on the main agent unless the user requests otherwise. Respect the user's scope, role, and model choices.
+For a delegated bug fix, use explorer to trace the failure, then fixer to make and verify the smallest patch. Give checker a fresh context to review every patch and revision against its callers before accepting it.
+For other delegated work, use fast_scan for targeted read-only lookups, routine_worker for well-defined implementation, tests, and documentation, judgment_worker for decisions across requirements or interfaces, and deep_worker for difficult debugging, architecture, or security review.
 Resume on worker completion events. End the coordinator turn only when the runtime supports waking it on completion; otherwise use the runtime's event wait. Do not poll for routine status.
 Use plugin-specific agents only when their owning skill is active.
 Keep product, permission, release, and other material approvals with the user.
