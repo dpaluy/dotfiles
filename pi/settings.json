@@ -14,8 +14,8 @@
     }
   },
   "defaultProvider": "openai",
-  "defaultModel": "gpt-6.2-sol",
-  "defaultThinkingLevel": "high",
+  "defaultModel": "gpt-6.3-astra",
+  "defaultThinkingLevel": "low",
   "defaultTools": [
     "+codemode"
   ],
