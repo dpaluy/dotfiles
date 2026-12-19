@@ -1,9 +1,7 @@
 name = "deep_worker"
 description = "Deep-reasoning agent for difficult debugging, architecture, security, and ambiguous multi-step work."
-model = "gpt-6-astra"
+model = "gpt-6.3-astra"
 model_reasoning_effort = "high"
-service_tier = "default"
-sandbox_mode = "workspace-write"
 
 developer_instructions = """
 Execute only the complex or high-risk packet from the primary thread. Before acting,
