@@ -3,6 +3,7 @@
 
 # Keep worktrees inside their repository, not beside projects in ~/Projects.
 worktree-path = "{{ repo_path }}/.worktrees/{{ branch | sanitize }}"
+skip-shell-integration-prompt = true
 
 # ------------------------------------------------------------------------------
 # Hooks — run for all repositories
