@@ -77,7 +77,7 @@ If using [Aider](https://aider.chat/):
 
 ```bash
 # Add to ~/.local/dotfiles/ai.local
-export AIDER_MODEL="claude-3-opus-20240229"
+export AIDER_MODEL="claude-sonnet-5-6"
 alias aider='aider --no-auto-commits'
 ```
 

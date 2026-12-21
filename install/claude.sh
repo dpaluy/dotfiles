@@ -105,8 +105,10 @@ fi
 # Claude Code settings
 # Policy: stay on Claude Code defaults, except compact at 400k.
 #   - Auto memory is disabled; persistent instructions are maintained explicitly.
-#   - Main model is the "opus" alias, so it follows new Opus releases.
-#   - Advisor is pinned to claude-fable-5-2 (consulted when choosing an approach,
+#   - Main model is pinned to claude-sonnet-5-6, not the "sonnet" alias.
+#   - Default effort is medium, both globally and for Sonnet 5.6. Raise it with
+#     /effort only when genuinely stuck.
+#   - Advisor is pinned to claude-opus-5-6 (consulted when choosing an approach,
 #     on recurring errors, and before declaring work done). Needs Claude Code
 #     v2.1.321+ and stays off if CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC is set.
 #   - No effort env var: CLAUDE_CODE_EFFORT_LEVEL overrides /effort and per-model
@@ -131,8 +133,10 @@ if command -v jq &>/dev/null; then
     if [[ -f "$settings" ]] && jq -e --argjson legacy "$legacy_env" '
             ([(.env // {}) | to_entries[] | select($legacy[.key] == .value)] | length == 0)
             and .autoCompactWindow == 400000
-            and .model == "opus"
-            and .advisorModel == "claude-fable-5-2"
+            and .model == "claude-sonnet-5-6"
+            and .advisorModel == "claude-opus-5-6"
+            and .effortLevel == "medium"
+            and .modelSettings["claude-sonnet-5-6"].effortLevel == "medium"
             and .env.CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS == "1"
             and .env.CLAUDE_CODE_DISABLE_AUTO_MEMORY == "1"
             and (.attribution | type == "object" and has("sessionUrl"))' "$settings" &>/dev/null; then
@@ -141,15 +145,17 @@ if command -v jq &>/dev/null; then
 
     if $already_configured; then
         info "Claude Code settings already configured"
-    elif ask_yes_no "Apply recommended Claude Code settings (Opus with Fable 5.2 advisor, compact at 400k, remove outdated env overrides, disable auto memory, enable agent teams, no commit attribution)?"; then
+    elif ask_yes_no "Apply recommended Claude Code settings (Sonnet 5.6 with Opus 5.6 advisor, medium effort, compact at 400k, remove outdated env overrides, disable auto memory, enable agent teams, no commit attribution)?"; then
         [[ -f "$settings" ]] || echo '{}' > "$settings"
         jq --argjson legacy "$legacy_env" '
             .env = ((.env // {}) | with_entries(select($legacy[.key] != .value)))
             | .env.CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS = "1"
             | .env.CLAUDE_CODE_DISABLE_AUTO_MEMORY = "1"
             | .autoCompactWindow = 400000
-            | .model = "opus"
-            | .advisorModel = "claude-fable-5-2"
+            | .model = "claude-sonnet-5-6"
+            | .advisorModel = "claude-opus-5-6"
+            | .effortLevel = "medium"
+            | .modelSettings["claude-sonnet-5-6"].effortLevel = "medium"
             | .attribution = ((.attribution // {}) | if type == "object" then . else {} end
                 | .commit //= "" | .pr //= ""
                 | if has("sessionUrl") then . else .sessionUrl = false end)' \

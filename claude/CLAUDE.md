@@ -12,6 +12,10 @@
 - If an action is blocked, state what is missing instead of guessing.
 - When asked for a plan or instructions only, do not execute the actions.
 
+## Subagent Models
+- Use `sonnet` for worker subagents. `Explore` keeps its own Haiku model.
+- Use `opus` for lead, planner, and hard-review subagents.
+
 ## Validation
 - Verify behavior through the smallest real public boundary that proves the outcome.
 - Do not mock components whose interaction is under test. When substituting an external system, report what remains unverified.
