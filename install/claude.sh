@@ -105,9 +105,11 @@ fi
 # Claude Code settings
 # Policy: stay on Claude Code defaults, except compact at 400k.
 #   - Auto memory is disabled; persistent instructions are maintained explicitly.
-#   - Main model is pinned to claude-sonnet-5-6, not the "sonnet" alias.
-#   - Default effort is medium, both globally and for Sonnet 5.6. Raise it with
-#     /effort only when genuinely stuck.
+#   - Main model defaults to claude-sonnet-5-6. A Sonnet or Opus 5.6 choice saved
+#     with /model, by ID or alias, is kept.
+#   - Effort starts at medium for Sonnet 5.6 and Opus 5.6, set per model. A level
+#     saved with /effort is kept. Claude Code ignores a top-level effortLevel in
+#     user settings for these models, so the one written earlier is removed.
 #   - No effort env var: CLAUDE_CODE_EFFORT_LEVEL overrides /effort and per-model
 #     modelSettings. Use /effort, which saves a level per model.
 #   - Keep the native 1M context. Use autoCompactWindow, not an env override,
@@ -130,10 +132,11 @@ if command -v jq &>/dev/null; then
     if [[ -f "$settings" ]] && jq -e --argjson legacy "$legacy_env" '
             ([(.env // {}) | to_entries[] | select($legacy[.key] == .value)] | length == 0)
             and .autoCompactWindow == 400000
-            and .model == "claude-sonnet-5-6"
+            and (.model | IN("claude-sonnet-5-6", "claude-opus-5-6", "sonnet", "opus"))
             and .advisorModel != "claude-opus-5-6"
-            and .effortLevel == "medium"
-            and .modelSettings["claude-sonnet-5-6"].effortLevel == "medium"
+            and .effortLevel != "medium"
+            and .modelSettings["claude-sonnet-5-6"].effortLevel != null
+            and .modelSettings["claude-opus-5-6"].effortLevel != null
             and .env.CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS == "1"
             and .env.CLAUDE_CODE_DISABLE_AUTO_MEMORY == "1"
             and (.attribution | type == "object" and has("sessionUrl"))' "$settings" &>/dev/null; then
@@ -142,17 +145,18 @@ if command -v jq &>/dev/null; then
 
     if $already_configured; then
         info "Claude Code settings already configured"
-    elif ask_yes_no "Apply recommended Claude Code settings (Sonnet 5.6, medium effort, compact at 400k, remove the deprecated advisor and outdated env overrides, disable auto memory, enable agent teams, no commit attribution)?"; then
+    elif ask_yes_no "Apply recommended Claude Code settings (Sonnet 5.6 unless Opus 5.6 is already selected, medium effort for both, compact at 400k, remove the deprecated advisor and outdated env overrides, disable auto memory, enable agent teams, no commit attribution)?"; then
         [[ -f "$settings" ]] || echo '{}' > "$settings"
         jq --argjson legacy "$legacy_env" '
             .env = ((.env // {}) | with_entries(select($legacy[.key] != .value)))
             | .env.CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS = "1"
             | .env.CLAUDE_CODE_DISABLE_AUTO_MEMORY = "1"
             | .autoCompactWindow = 400000
-            | .model = "claude-sonnet-5-6"
+            | if (.model | IN("claude-sonnet-5-6", "claude-opus-5-6", "sonnet", "opus")) then . else .model = "claude-sonnet-5-6" end
             | if .advisorModel == "claude-opus-5-6" then del(.advisorModel) else . end
-            | .effortLevel = "medium"
-            | .modelSettings["claude-sonnet-5-6"].effortLevel = "medium"
+            | if .effortLevel == "medium" then del(.effortLevel) else . end
+            | .modelSettings["claude-sonnet-5-6"].effortLevel //= "medium"
+            | .modelSettings["claude-opus-5-6"].effortLevel //= "medium"
             | .attribution = ((.attribution // {}) | if type == "object" then . else {} end
                 | .commit //= "" | .pr //= ""
                 | if has("sessionUrl") then . else .sessionUrl = false end)' \
