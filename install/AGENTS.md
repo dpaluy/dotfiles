@@ -12,7 +12,6 @@ install/
 ├── linux.sh        ← Linux: packages, gum, fonts (Debian/Fedora/Arch)
 ├── common.sh       ← Cross-platform: Oh My Zsh, plugins, Atuin, shell
 ├── cli-tools.sh    ← Optional CLI tools (gh-dash)
-├── multiplexer.sh  ← Optional Herdr multiplexer + herdr-ohmyzsh plugin
 ├── rex.sh             ← Optional Rex configuration symlink
 ├── ai-tools.sh     ← AI tool selection + installation orchestrator
 ├── antigravity.sh  ← Antigravity CLI installation + tool permission default
@@ -34,7 +33,7 @@ install/
 
 1. `install.sh` sources `lib.sh` first (utilities available to all modules)
 2. OS detection routes to `macos.sh` or `linux.sh`
-3. Remaining modules source in order: common → cli-tools → multiplexer → ai-tools (→ antigravity → omp → pi → mcp → claude → codex → opencode → skills) → symlinks → local-config
+3. Remaining modules source in order: common → cli-tools → ai-tools (→ antigravity → omp → pi → mcp → claude → codex → opencode → skills) → symlinks → local-config
 4. Each module executes on source (not function-based)
 
 ## Adding New Modules

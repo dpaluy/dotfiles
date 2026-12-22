@@ -46,9 +46,6 @@ source "$SCRIPT_DIR/install/common.sh"
 # CLI tools (optional)
 source "$SCRIPT_DIR/install/cli-tools.sh"
 
-# Terminal multiplexer (optional: Herdr)
-source "$SCRIPT_DIR/install/multiplexer.sh"
-
 # Rex configuration (optional)
 source "$SCRIPT_DIR/install/rex.sh"
 

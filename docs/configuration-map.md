@@ -28,7 +28,6 @@ install/
 ├── linux.sh            ← System packages, fonts
 ├── common.sh           ← Oh My Zsh, Atuin, shell setup
 ├── cli-tools.sh        ← Optional CLI tools (Google CLI, etc.)
-├── multiplexer.sh      ← Optional Herdr multiplexer + herdr-ohmyzsh plugin
 ├── rex.sh             ← Optional Rex configuration symlink
 ├── ai-tools.sh         ← AI tool selection + installation orchestrator
 ├── antigravity.sh      ← Antigravity CLI installation + tool permission default
@@ -86,7 +85,6 @@ fi
 - `npm:pi-durable-subagents` → the sole subagent provider installed via `install/pi.sh`; exposes `subagents` and `/subagents`. Legacy subagent-manager files are left on disk but no longer loaded by shared settings.
 - `npm:pi-claude-bridge` → installed as a Pi package via `install/pi.sh`
 - `praneybehl/omp-reflect` → installed at a pinned revision via `install/omp.sh` only when OMP is explicitly selected during AI tool installation (`install_omp=true`; default false)
-- `robbyrussell/herdr-ohmyzsh` → installed via `install/multiplexer.sh` (`herdr plugin install`) when herdr is present
 - `pi/AGENTS.md` → `~/.pi/agent/AGENTS.md` (if pi installed)
 - `agents/skills/*` → `~/.agents/skills/*` (individual skill symlinks via `install/skills.sh`)
 - `~/.claude/shaping-skills/*` → `~/.claude/skills/*` (cloned from github.com/rjs/shaping-skills via `install/skills.sh`)
