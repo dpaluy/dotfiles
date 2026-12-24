@@ -36,12 +36,12 @@ if command -v pi &>/dev/null; then
     create_symlink "$DOTFILES_DIR/pi/AGENTS.md" "$HOME/.pi/agent/AGENTS.md"
 fi
 
-# Pi writes changelog bookkeeping into the symlinked settings.json. A git clean
+# Pi writes changelog state and a device ID into the symlinked settings.json. A git clean
 # filter (see .gitattributes) drops those keys on staging so runtime writes do
 # not dirty the tracked file. Filter definitions live in local git config.
 if command -v jq &>/dev/null && git -C "$DOTFILES_DIR" rev-parse --git-dir &>/dev/null; then
     git -C "$DOTFILES_DIR" config filter.pi-settings.clean \
-        "jq --indent 2 'del(.lastChangelogVersion, .extensionChangelogVersions)'"
+        "jq --indent 2 'del(.lastChangelogVersion, .extensionChangelogVersions, .deviceId)'"
     git -C "$DOTFILES_DIR" config filter.pi-settings.smudge cat
 fi
 
